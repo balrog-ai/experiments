@@ -1,0 +1,43 @@
+{
+    "task": "BabyAI-MixedTrainLocal-v0/open",
+    "action_frequency": {
+        "turn left": 4,
+        "go forward": 9,
+        "pick up": 1,
+        "turn right": 1,
+        "toggle": 1
+    },
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "done": true,
+    "episode_return": 0.8875,
+    "num_steps": 16,
+    "failed_candidates": [],
+    "mission": "open the purple door",
+    "progression": 1.0,
+    "process_num": null,
+    "seed": 1197209052,
+    "agent": {
+        "type": "learned_official_replay_scale16",
+        "remember_cot": true,
+        "max_text_history": 16,
+        "max_image_history": 0,
+        "max_cot_history": 1,
+        "max_icl_history": 1000,
+        "cache_icl": false
+    },
+    "client": {
+        "client_name": "openai",
+        "model_id": "dummy",
+        "base_url": "http://localhost:8080/v1",
+        "generate_kwargs": {
+            "temperature": 1.0,
+            "max_tokens": 8192,
+            "thinking_budget": null
+        },
+        "timeout": 60,
+        "max_retries": 5,
+        "delay": 2,
+        "alternate_roles": false
+    }
+}
