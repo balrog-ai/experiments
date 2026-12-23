@@ -42,6 +42,8 @@ convention and maintainer guidance on directory/category is requested in the PR.
 
 ## Availability
 
-Agent code and checkpoints are not published in a public repository here; `oss: false`. This
-submission contains evaluator log artifacts, README and metadata only. The `site` field points to
-this candidate folder on the fork branch used by the PR.
+Agent code and checkpoints are public at https://github.com/difcn2026/agi-general (MIT; includes a BALROG
+install script, portable inference dependencies and the released checkpoints); `oss: true`.
+The release was checked locally from the published files: 100/100 BabyAI open episodes via the
+official `eval.py` (plus a 3/3 smoke check). This submission folder contains evaluator log
+artifacts, README and metadata; the `site` field points to the public code release.
