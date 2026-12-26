@@ -16,7 +16,7 @@ Both columns come from BALROG's `eval.py` at revision `b7afe79e3e4265811cfa985ed
 
 ## How it works
 
-One loop plays all six games. The model reads the text observation, a map or summary our code keeps from earlier observations, its own notes and what its last tools did. It answers with a short plan of tool calls. Code turns each call into single game actions, and asks the model again when the plan ends, a tool fails or something important changes. A few reflexes act without asking, such as hitting a zombie that is next to you in Crafter.
+One loop plays all six games. The model reads the text observation, a map or summary our code keeps from earlier observations, its own notes and what its last tools did. It answers with a short plan of tool calls. Code turns each call into single game actions, and asks the model again when the plan ends, a tool fails or something important changes. A few reflexes act without asking, such as hitting a zombie or skeleton that is next to you in Crafter. The code also answers or dismisses game prompts, the NetHack tools fight what is next to the hero and eat carried food when the hero is hungry, walking in Crafter digs through stone and coal, and TextWorld games start with `inventory`.
 
 | Game | What the tools do |
 |---|---|
@@ -32,11 +32,14 @@ One loop plays all six games. The model reads the text observation, a map or sum
 The prompts carry general knowledge of each game and strategy tips. The tools also rely on how BALROG runs these games, which we learned from its source and from practice:
 
 - **Scoring:** the NetHack prompt says how much progress each dungeon depth is worth. The prompts for BabaIsAI, TextWorld, Crafter and MiniHack give the action limit.
+- **Game rules, in the prompts or built into the tools:** Crafter's world size, starting position, daylight cycle, sapling growth, and the health of zombies and skeletons. NetHack's safe corpses and when a prayer is likely to work. How far a ray reaches in MiniHack.
+- **The two MiniHack Quest levels:** some help is aimed at them. The prompt says a ray of cold turns lava into floor, that unidentified wands and horns are worth trying, that a narrow gap is a good place to fight and that prayer will be refused. One tool splits a pile of items, which is how those levels start.
+- **TextWorld:** the prompt describes BALROG's three kinds of game and says a key fits the lock with the same adjective. The tools know a list of common container words.
 - **Crafter text:** the map code uses the order in which BALROG lists what is in view, and stays away from the edge of the world, where the text describes nothing.
 - **MiniHack letters:** an inventory letter that is not in the action list is typed by sending the action that has the same key, for example `south` for `j`.
 - **MiniHack last step:** a winning step that takes no game time scores zero, so the tools enter the stairs with a run where they can.
 
-It uses no images, environment internals or seeds, and no maps or solutions of particular levels. Nothing is remembered between episodes, no episode is retried, and no model was fine-tuned.
+While playing it reads only the text observation: no images, hidden game state or seeds. It has no maps of particular levels. Nothing is remembered between episodes, no episode is retried, and no model was fine-tuned.
 
 ## How it was developed
 
@@ -44,7 +47,7 @@ It uses no images, environment internals or seeds, and no maps or solutions of p
 - Our agent played the shipped TextWorld games only in full runs and in two setup checks of one episode per task. We also ran the stock agent on them for a baseline. Our practice script runs TextWorld only on a games folder we give it, and we gave it our generated ones.
 - We read public logs of earlier entries to see where they lose points, including commands from six of the shipped TextWorld games. The TextWorld module was written separately, by coding agents that had not been shown them.
 
-**All full runs so far:**
+**Full runs up to this entry** (the README of [our newer entry](../20261226_hov_agent_gpt-6.3-astra) lists every full run we made):
 
 | Run | Average | BabyAI | BabaIsAI | TextWorld | Crafter | MiniHack | NetHack |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -53,7 +56,7 @@ It uses no images, environment internals or seeds, and no maps or solutions of p
 | **This entry** | 72.84 ± 1.93 | 100.0 | 99.2 | 70.0 | 75.9 | 82.5 | 9.5 |
 | Same commit as this entry, no LLM | 55.31 ± 1.94 | 12.0 | 94.2 | 69.8 | 63.6 | 87.5 | 4.8 |
 
-After the first run a review of our own code found hints about the benchmark's levels, and we took them out for this entry: a MiniHack prompt line that pointed at the starting square, where the two Quest levels put their items, and TextWorld advice based on how treasure hunts are generated. We also fixed a TextWorld tool that kept repeating a refused command, a bug the review found in the logs of the first no-LLM run. The first no-LLM run is not a fair picture of the tools, because its BabaIsAI script only made random moves.
+After the first run a review of our own code found hints about the benchmark's levels, and we took them out for this entry: a MiniHack prompt line that pointed at the starting square, where the two Quest levels put their items, and TextWorld advice based on how treasure hunts are generated. We also fixed a TextWorld tool that kept repeating a refused command, a bug the review found in the logs of the first no-LLM run, which are of the shipped games. The first no-LLM run is not a fair picture of the tools, because its BabaIsAI script only made random moves.
 
 ## TextWorld covers few games
 
