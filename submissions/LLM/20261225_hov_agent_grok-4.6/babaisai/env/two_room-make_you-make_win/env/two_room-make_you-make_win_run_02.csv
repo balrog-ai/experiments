@@ -1,0 +1,868 @@
+Step,Action,Reasoning,Observation,Reward,Done
+0,up,"The wall column is STOP so I cannot reach the right side where BALL/KEY and the IS WIN words are; I must first disable WALL IS STOP while remaining YOU, then form a reachable WIN rule.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 1 step up
+rule `is` 1 step up
+rule `stop` 1 step to the right and 1 step up
+wall 4 steps to the right and 1 step up
+rule `is` 8 steps to the right and 1 step up
+rule `win` 9 steps to the right and 1 step up
+wall 4 steps to the right
+wall 4 steps to the right and 1 step down
+rule `ball` 7 steps to the right and 1 step down
+rule `key` 2 steps down
+wall 4 steps to the right and 2 steps down
+wall 4 steps to the right and 3 steps down
+ball 7 steps to the right and 3 steps down
+rule `baba` 1 step to the left and 4 steps down
+rule `is` 4 steps down
+rule `you` 1 step to the right and 4 steps down
+wall 4 steps to the right and 4 steps down
+key 7 steps to the right and 4 steps down
+wall 4 steps to the right and 5 steps down",0,False
+1,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 1 step up
+rule `is` 1 step up
+rule `stop` 1 step to the right and 1 step up
+wall 4 steps to the right and 1 step up
+rule `is` 8 steps to the right and 1 step up
+rule `win` 9 steps to the right and 1 step up
+wall 4 steps to the right
+wall 4 steps to the right and 1 step down
+rule `ball` 7 steps to the right and 1 step down
+rule `key` 2 steps down
+wall 4 steps to the right and 2 steps down
+wall 4 steps to the right and 3 steps down
+ball 7 steps to the right and 3 steps down
+rule `baba` 1 step to the left and 4 steps down
+rule `is` 4 steps down
+rule `you` 1 step to the right and 4 steps down
+wall 4 steps to the right and 4 steps down
+key 7 steps to the right and 4 steps down
+wall 4 steps to the right and 5 steps down",0,False
+2,up,"I am directly below the IS of WALL IS STOP, so one step up pushes that word out of line and disables the wall while Baba remains YOU.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 1 step up
+rule `is` 1 step up
+rule `stop` 1 step to the right and 1 step up
+wall 4 steps to the right and 1 step up
+rule `is` 8 steps to the right and 1 step up
+rule `win` 9 steps to the right and 1 step up
+wall 4 steps to the right
+wall 4 steps to the right and 1 step down
+rule `ball` 7 steps to the right and 1 step down
+rule `key` 2 steps down
+wall 4 steps to the right and 2 steps down
+wall 4 steps to the right and 3 steps down
+ball 7 steps to the right and 3 steps down
+rule `baba` 1 step to the left and 4 steps down
+rule `is` 4 steps down
+rule `you` 1 step to the right and 4 steps down
+wall 4 steps to the right and 4 steps down
+key 7 steps to the right and 4 steps down
+wall 4 steps to the right and 5 steps down",0,False
+3,left,The WALL IS STOP words sit on the top edge so they can only slide horizontally; moving STOP one cell right along that edge misaligns the rule and lets me walk through the wall column. put_word will perform the necessary pushes.,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step up
+rule `is` 1 step to the right and 1 step up
+rule `stop` 2 steps to the right and 1 step up
+wall 5 steps to the right and 1 step up
+rule `is` 9 steps to the right and 1 step up
+rule `win` 10 steps to the right and 1 step up
+wall 5 steps to the right
+wall 5 steps to the right and 1 step down
+rule `ball` 8 steps to the right and 1 step down
+rule `key` 1 step to the right and 2 steps down
+wall 5 steps to the right and 2 steps down
+wall 5 steps to the right and 3 steps down
+ball 8 steps to the right and 3 steps down
+rule `baba` 4 steps down
+rule `is` 1 step to the right and 4 steps down
+rule `you` 2 steps to the right and 4 steps down
+wall 5 steps to the right and 4 steps down
+key 8 steps to the right and 4 steps down
+wall 5 steps to the right and 5 steps down",0,False
+4,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step up
+rule `is` 1 step to the right and 1 step up
+rule `stop` 2 steps to the right and 1 step up
+wall 5 steps to the right and 1 step up
+rule `is` 9 steps to the right and 1 step up
+rule `win` 10 steps to the right and 1 step up
+wall 5 steps to the right
+wall 5 steps to the right and 1 step down
+rule `ball` 8 steps to the right and 1 step down
+rule `key` 1 step to the right and 2 steps down
+wall 5 steps to the right and 2 steps down
+wall 5 steps to the right and 3 steps down
+ball 8 steps to the right and 3 steps down
+rule `baba` 4 steps down
+rule `is` 1 step to the right and 4 steps down
+rule `you` 2 steps to the right and 4 steps down
+wall 5 steps to the right and 4 steps down
+key 8 steps to the right and 4 steps down
+wall 5 steps to the right and 5 steps down",0,False
+5,right,"The STOP word can only be moved horizontally on the top edge; reaching the empty cell to its right and pushing left will shift the entire WALL IS STOP line, breaking the rule so the wall column can be crossed.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 1 step up
+rule `is` 1 step up
+rule `stop` 1 step to the right and 1 step up
+wall 4 steps to the right and 1 step up
+rule `is` 8 steps to the right and 1 step up
+rule `win` 9 steps to the right and 1 step up
+wall 4 steps to the right
+wall 4 steps to the right and 1 step down
+rule `ball` 7 steps to the right and 1 step down
+rule `key` 2 steps down
+wall 4 steps to the right and 2 steps down
+wall 4 steps to the right and 3 steps down
+ball 7 steps to the right and 3 steps down
+rule `baba` 1 step to the left and 4 steps down
+rule `is` 4 steps down
+rule `you` 1 step to the right and 4 steps down
+wall 4 steps to the right and 4 steps down
+key 7 steps to the right and 4 steps down
+wall 4 steps to the right and 5 steps down",0,False
+6,right,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 1 step up
+rule `is` 1 step to the left and 1 step up
+rule `stop` 1 step up
+wall 3 steps to the right and 1 step up
+rule `is` 7 steps to the right and 1 step up
+rule `win` 8 steps to the right and 1 step up
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+rule `ball` 6 steps to the right and 1 step down
+rule `key` 1 step to the left and 2 steps down
+wall 3 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down
+ball 6 steps to the right and 3 steps down
+rule `baba` 2 step to the left and 4 steps down
+rule `is` 1 step to the left and 4 steps down
+rule `you` 4 steps down
+wall 3 steps to the right and 4 steps down
+key 6 steps to the right and 4 steps down
+wall 3 steps to the right and 5 steps down",0,False
+7,right,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left and 1 step up
+rule `is` 2 step to the left and 1 step up
+rule `stop` 1 step to the left and 1 step up
+wall 2 steps to the right and 1 step up
+rule `is` 6 steps to the right and 1 step up
+rule `win` 7 steps to the right and 1 step up
+wall 2 steps to the right
+wall 2 steps to the right and 1 step down
+rule `ball` 5 steps to the right and 1 step down
+rule `key` 2 step to the left and 2 steps down
+wall 2 steps to the right and 2 steps down
+wall 2 steps to the right and 3 steps down
+ball 5 steps to the right and 3 steps down
+rule `baba` 3 step to the left and 4 steps down
+rule `is` 2 step to the left and 4 steps down
+rule `you` 1 step to the left and 4 steps down
+wall 2 steps to the right and 4 steps down
+key 5 steps to the right and 4 steps down
+wall 2 steps to the right and 5 steps down",0,False
+8,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left
+rule `is` 2 step to the left
+rule `stop` 1 step to the left
+wall 2 steps to the right
+rule `is` 6 steps to the right
+rule `win` 7 steps to the right
+wall 2 steps to the right and 1 step down
+wall 2 steps to the right and 2 steps down
+rule `ball` 5 steps to the right and 2 steps down
+rule `key` 2 step to the left and 3 steps down
+wall 2 steps to the right and 3 steps down
+wall 2 steps to the right and 4 steps down
+ball 5 steps to the right and 4 steps down
+rule `baba` 3 step to the left and 5 steps down
+rule `is` 2 step to the left and 5 steps down
+rule `you` 1 step to the left and 5 steps down
+wall 2 steps to the right and 5 steps down
+key 5 steps to the right and 5 steps down
+wall 2 steps to the right and 6 steps down",0,False
+9,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left
+rule `is` 2 step to the left
+rule `stop` 1 step to the left
+wall 2 steps to the right
+rule `is` 6 steps to the right
+rule `win` 7 steps to the right
+wall 2 steps to the right and 1 step down
+wall 2 steps to the right and 2 steps down
+rule `ball` 5 steps to the right and 2 steps down
+rule `key` 2 step to the left and 3 steps down
+wall 2 steps to the right and 3 steps down
+wall 2 steps to the right and 4 steps down
+ball 5 steps to the right and 4 steps down
+rule `baba` 3 step to the left and 5 steps down
+rule `is` 2 step to the left and 5 steps down
+rule `you` 1 step to the left and 5 steps down
+wall 2 steps to the right and 5 steps down
+key 5 steps to the right and 5 steps down
+wall 2 steps to the right and 6 steps down",0,False
+10,down,"I am beside STOP on the top edge; going down then left then up will push STOP off the board and break WALL IS STOP while Baba stays YOU, opening the wall column.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left and 1 step up
+rule `is` 2 step to the left and 1 step up
+rule `stop` 1 step to the left and 1 step up
+wall 2 steps to the right and 1 step up
+rule `is` 6 steps to the right and 1 step up
+rule `win` 7 steps to the right and 1 step up
+wall 2 steps to the right
+wall 2 steps to the right and 1 step down
+rule `ball` 5 steps to the right and 1 step down
+rule `key` 2 step to the left and 2 steps down
+wall 2 steps to the right and 2 steps down
+wall 2 steps to the right and 3 steps down
+ball 5 steps to the right and 3 steps down
+rule `baba` 3 step to the left and 4 steps down
+rule `is` 2 step to the left and 4 steps down
+rule `you` 1 step to the left and 4 steps down
+wall 2 steps to the right and 4 steps down
+key 5 steps to the right and 4 steps down
+wall 2 steps to the right and 5 steps down",0,False
+11,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 1 step up
+rule `is` 1 step to the left and 1 step up
+rule `stop` 1 step up
+wall 3 steps to the right and 1 step up
+rule `is` 7 steps to the right and 1 step up
+rule `win` 8 steps to the right and 1 step up
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+rule `ball` 6 steps to the right and 1 step down
+rule `key` 1 step to the left and 2 steps down
+wall 3 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down
+ball 6 steps to the right and 3 steps down
+rule `baba` 2 step to the left and 4 steps down
+rule `is` 1 step to the left and 4 steps down
+rule `you` 4 steps down
+wall 3 steps to the right and 4 steps down
+key 6 steps to the right and 4 steps down
+wall 3 steps to the right and 5 steps down",0,False
+12,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 1 step up
+rule `is` 1 step to the left and 1 step up
+rule `stop` 1 step up
+wall 3 steps to the right and 1 step up
+rule `is` 7 steps to the right and 1 step up
+rule `win` 8 steps to the right and 1 step up
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+rule `ball` 6 steps to the right and 1 step down
+rule `key` 1 step to the left and 2 steps down
+wall 3 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down
+ball 6 steps to the right and 3 steps down
+rule `baba` 2 step to the left and 4 steps down
+rule `is` 1 step to the left and 4 steps down
+rule `you` 4 steps down
+wall 3 steps to the right and 4 steps down
+key 6 steps to the right and 4 steps down
+wall 3 steps to the right and 5 steps down",0,False
+13,right,"STOP sits on the top edge so it can only be slid horizontally; from my cell I can reach the empty square immediately to its right and push left, shifting the whole WALL IS STOP line and disabling the wall column.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left and 1 step up
+rule `is` 2 step to the left and 1 step up
+rule `stop` 1 step to the left and 1 step up
+wall 2 steps to the right and 1 step up
+rule `is` 6 steps to the right and 1 step up
+rule `win` 7 steps to the right and 1 step up
+wall 2 steps to the right
+wall 2 steps to the right and 1 step down
+rule `ball` 5 steps to the right and 1 step down
+rule `key` 2 step to the left and 2 steps down
+wall 2 steps to the right and 2 steps down
+wall 2 steps to the right and 3 steps down
+ball 5 steps to the right and 3 steps down
+rule `baba` 3 step to the left and 4 steps down
+rule `is` 2 step to the left and 4 steps down
+rule `you` 1 step to the left and 4 steps down
+wall 2 steps to the right and 4 steps down
+key 5 steps to the right and 4 steps down
+wall 2 steps to the right and 5 steps down",0,False
+14,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left
+rule `is` 2 step to the left
+rule `stop` 1 step to the left
+wall 2 steps to the right
+rule `is` 6 steps to the right
+rule `win` 7 steps to the right
+wall 2 steps to the right and 1 step down
+wall 2 steps to the right and 2 steps down
+rule `ball` 5 steps to the right and 2 steps down
+rule `key` 2 step to the left and 3 steps down
+wall 2 steps to the right and 3 steps down
+wall 2 steps to the right and 4 steps down
+ball 5 steps to the right and 4 steps down
+rule `baba` 3 step to the left and 5 steps down
+rule `is` 2 step to the left and 5 steps down
+rule `you` 1 step to the left and 5 steps down
+wall 2 steps to the right and 5 steps down
+key 5 steps to the right and 5 steps down
+wall 2 steps to the right and 6 steps down",0,False
+15,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left
+rule `is` 2 step to the left
+rule `stop` 1 step to the left
+wall 2 steps to the right
+rule `is` 6 steps to the right
+rule `win` 7 steps to the right
+wall 2 steps to the right and 1 step down
+wall 2 steps to the right and 2 steps down
+rule `ball` 5 steps to the right and 2 steps down
+rule `key` 2 step to the left and 3 steps down
+wall 2 steps to the right and 3 steps down
+wall 2 steps to the right and 4 steps down
+ball 5 steps to the right and 4 steps down
+rule `baba` 3 step to the left and 5 steps down
+rule `is` 2 step to the left and 5 steps down
+rule `you` 1 step to the left and 5 steps down
+wall 2 steps to the right and 5 steps down
+key 5 steps to the right and 5 steps down
+wall 2 steps to the right and 6 steps down",0,False
+16,left,"I am now immediately to the right of STOP on the top edge, so one left push slides the entire WALL IS STOP line off-alignment and disables the walls. After that the existing IS WIN can be used to form a reachable WIN rule.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left
+rule `is` 2 step to the left
+rule `stop` 1 step to the left
+wall 2 steps to the right
+rule `is` 6 steps to the right
+rule `win` 7 steps to the right
+wall 2 steps to the right and 1 step down
+wall 2 steps to the right and 2 steps down
+rule `ball` 5 steps to the right and 2 steps down
+rule `key` 2 step to the left and 3 steps down
+wall 2 steps to the right and 3 steps down
+wall 2 steps to the right and 4 steps down
+ball 5 steps to the right and 4 steps down
+rule `baba` 3 step to the left and 5 steps down
+rule `is` 2 step to the left and 5 steps down
+rule `you` 1 step to the left and 5 steps down
+wall 2 steps to the right and 5 steps down
+key 5 steps to the right and 5 steps down
+wall 2 steps to the right and 6 steps down",0,False
+17,down,"I am immediately right of STOP on the top edge; going down then left then up pushes STOP off the board, breaking WALL IS STOP while Baba remains YOU so the wall column can be crossed.","Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step to the left and 1 step up
+rule `is` 2 step to the left and 1 step up
+rule `stop` 1 step to the left and 1 step up
+wall 2 steps to the right and 1 step up
+rule `is` 6 steps to the right and 1 step up
+rule `win` 7 steps to the right and 1 step up
+wall 2 steps to the right
+wall 2 steps to the right and 1 step down
+rule `ball` 5 steps to the right and 1 step down
+rule `key` 2 step to the left and 2 steps down
+wall 2 steps to the right and 2 steps down
+wall 2 steps to the right and 3 steps down
+ball 5 steps to the right and 3 steps down
+rule `baba` 3 step to the left and 4 steps down
+rule `is` 2 step to the left and 4 steps down
+rule `you` 1 step to the left and 4 steps down
+wall 2 steps to the right and 4 steps down
+key 5 steps to the right and 4 steps down
+wall 2 steps to the right and 5 steps down",0,False
+18,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 1 step up
+rule `is` 1 step to the left and 1 step up
+rule `stop` 1 step up
+wall 3 steps to the right and 1 step up
+rule `is` 7 steps to the right and 1 step up
+rule `win` 8 steps to the right and 1 step up
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+rule `ball` 6 steps to the right and 1 step down
+rule `key` 1 step to the left and 2 steps down
+wall 3 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down
+ball 6 steps to the right and 3 steps down
+rule `baba` 2 step to the left and 4 steps down
+rule `is` 1 step to the left and 4 steps down
+rule `you` 4 steps down
+wall 3 steps to the right and 4 steps down
+key 6 steps to the right and 4 steps down
+wall 3 steps to the right and 5 steps down",0,False
+19,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 1 step up
+rule `is` 1 step to the left and 1 step up
+rule `stop` 1 step up
+wall 3 steps to the right and 1 step up
+rule `is` 7 steps to the right and 1 step up
+rule `win` 8 steps to the right and 1 step up
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+rule `ball` 6 steps to the right and 1 step down
+rule `key` 1 step to the left and 2 steps down
+wall 3 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down
+ball 6 steps to the right and 3 steps down
+rule `baba` 2 step to the left and 4 steps down
+rule `is` 1 step to the left and 4 steps down
+rule `you` 4 steps down
+wall 3 steps to the right and 4 steps down
+key 6 steps to the right and 4 steps down
+wall 3 steps to the right and 5 steps down",0,False
+20,down,WALL IS STOP cannot be broken because those words sit on the top edge and cannot be pushed off-alignment from Baba's current position. Switching YOU onto the KEY that already exists on the far side of the wall lets me ignore the wall entirely and then form a WIN rule with the nearby BALL and IS WIN.,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 2 step up
+rule `is` 1 step to the left and 2 step up
+rule `stop` 2 step up
+wall 3 steps to the right and 2 step up
+rule `is` 7 steps to the right and 2 step up
+rule `win` 8 steps to the right and 2 step up
+wall 3 steps to the right and 1 step up
+wall 3 steps to the right
+rule `ball` 6 steps to the right
+rule `key` 1 step to the left and 1 step down
+wall 3 steps to the right and 1 step down
+wall 3 steps to the right and 2 steps down
+ball 6 steps to the right and 2 steps down
+rule `baba` 2 step to the left and 3 steps down
+rule `is` 1 step to the left and 3 steps down
+rule `you` 3 steps down
+wall 3 steps to the right and 3 steps down
+key 6 steps to the right and 3 steps down
+wall 3 steps to the right and 4 steps down",0,False
+21,down,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step to the left and 3 step up
+rule `is` 1 step to the left and 3 step up
+rule `stop` 3 step up
+wall 3 steps to the right and 3 step up
+rule `is` 7 steps to the right and 3 step up
+rule `win` 8 steps to the right and 3 step up
+wall 3 steps to the right and 2 step up
+wall 3 steps to the right and 1 step up
+rule `ball` 6 steps to the right and 1 step up
+rule `key` 1 step to the left
+wall 3 steps to the right
+wall 3 steps to the right and 1 step down
+ball 6 steps to the right and 1 step down
+rule `baba` 2 step to the left and 2 steps down
+rule `is` 1 step to the left and 2 steps down
+rule `you` 2 steps down
+wall 3 steps to the right and 2 steps down
+key 6 steps to the right and 2 steps down
+wall 3 steps to the right and 3 steps down",0,False
+22,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 3 step up
+rule `is` 3 step up
+rule `stop` 1 step to the right and 3 step up
+wall 4 steps to the right and 3 step up
+rule `is` 8 steps to the right and 3 step up
+rule `win` 9 steps to the right and 3 step up
+wall 4 steps to the right and 2 step up
+wall 4 steps to the right and 1 step up
+rule `ball` 7 steps to the right and 1 step up
+rule `key` 1 step to the left
+wall 4 steps to the right
+wall 4 steps to the right and 1 step down
+ball 7 steps to the right and 1 step down
+rule `baba` 1 step to the left and 2 steps down
+rule `is` 2 steps down
+rule `you` 1 step to the right and 2 steps down
+wall 4 steps to the right and 2 steps down
+key 7 steps to the right and 2 steps down
+wall 4 steps to the right and 3 steps down",0,False
+23,up,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 1 step to the left and 2 step up
+rule `is` 2 step up
+rule `stop` 1 step to the right and 2 step up
+wall 4 steps to the right and 2 step up
+rule `is` 8 steps to the right and 2 step up
+rule `win` 9 steps to the right and 2 step up
+wall 4 steps to the right and 1 step up
+wall 4 steps to the right
+rule `ball` 7 steps to the right
+rule `key` 1 step to the left and 1 step down
+wall 4 steps to the right and 1 step down
+wall 4 steps to the right and 2 steps down
+ball 7 steps to the right and 2 steps down
+rule `baba` 1 step to the left and 3 steps down
+rule `is` 3 steps down
+rule `you` 1 step to the right and 3 steps down
+wall 4 steps to the right and 3 steps down
+key 7 steps to the right and 3 steps down
+wall 4 steps to the right and 4 steps down",0,False
+24,left,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 2 step up
+rule `is` 1 step to the right and 2 step up
+rule `stop` 2 steps to the right and 2 step up
+wall 5 steps to the right and 2 step up
+rule `is` 9 steps to the right and 2 step up
+rule `win` 10 steps to the right and 2 step up
+wall 5 steps to the right and 1 step up
+wall 5 steps to the right
+rule `ball` 8 steps to the right
+rule `key` 1 step down
+wall 5 steps to the right and 1 step down
+wall 5 steps to the right and 2 steps down
+ball 8 steps to the right and 2 steps down
+rule `baba` 3 steps down
+rule `is` 1 step to the right and 3 steps down
+rule `you` 2 steps to the right and 3 steps down
+wall 5 steps to the right and 3 steps down
+key 8 steps to the right and 3 steps down
+wall 5 steps to the right and 4 steps down",0,False
+25,down,,"Active rules:
+wall is stop
+baba is you
+
+Objects on the map:
+rule `wall` 3 step up
+rule `is` 1 step to the right and 3 step up
+rule `stop` 2 steps to the right and 3 step up
+wall 5 steps to the right and 3 step up
+rule `is` 9 steps to the right and 3 step up
+rule `win` 10 steps to the right and 3 step up
+wall 5 steps to the right and 2 step up
+wall 5 steps to the right and 1 step up
+rule `ball` 8 steps to the right and 1 step up
+wall 5 steps to the right
+rule `key` 1 step down
+wall 5 steps to the right and 1 step down
+ball 8 steps to the right and 1 step down
+rule `baba` 2 steps down
+rule `is` 1 step to the right and 2 steps down
+rule `you` 2 steps to the right and 2 steps down
+wall 5 steps to the right and 2 steps down
+key 8 steps to the right and 2 steps down
+wall 5 steps to the right and 3 steps down",0,False
+26,down,,"Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 5 step up
+rule `is` 7 step to the left and 5 step up
+rule `stop` 6 step to the left and 5 step up
+wall 3 step to the left and 5 step up
+rule `is` 1 step to the right and 5 step up
+rule `win` 2 steps to the right and 5 step up
+wall 3 step to the left and 4 step up
+wall 3 step to the left and 3 step up
+rule `ball` 3 step up
+wall 3 step to the left and 2 step up
+wall 3 step to the left and 1 step up
+ball 1 step up
+rule `key` 8 step to the left
+rule `is` 7 step to the left
+rule `you` 6 step to the left
+wall 3 step to the left
+
+rule `baba` 8 step to the left and 1 step down
+wall 3 step to the left and 1 step down",0,False
+27,left,"I am now the key on the far side of the wall, so I can form BALL IS WIN using the existing BALL and IS WIN words then walk onto the ball.","Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 7 step to the left and 5 step up
+rule `is` 6 step to the left and 5 step up
+rule `stop` 5 step to the left and 5 step up
+wall 2 step to the left and 5 step up
+rule `is` 2 steps to the right and 5 step up
+rule `win` 3 steps to the right and 5 step up
+wall 2 step to the left and 4 step up
+wall 2 step to the left and 3 step up
+rule `ball` 1 step to the right and 3 step up
+wall 2 step to the left and 2 step up
+wall 2 step to the left and 1 step up
+ball 1 step to the right and 1 step up
+rule `key` 7 step to the left
+rule `is` 6 step to the left
+rule `you` 5 step to the left
+wall 2 step to the left
+
+rule `baba` 7 step to the left and 1 step down
+wall 2 step to the left and 1 step down",0,False
+28,up,,"Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 7 step to the left and 4 step up
+rule `is` 6 step to the left and 4 step up
+rule `stop` 5 step to the left and 4 step up
+wall 2 step to the left and 4 step up
+rule `is` 2 steps to the right and 4 step up
+rule `win` 3 steps to the right and 4 step up
+wall 2 step to the left and 3 step up
+wall 2 step to the left and 2 step up
+rule `ball` 1 step to the right and 2 step up
+wall 2 step to the left and 1 step up
+wall 2 step to the left
+
+ball 1 step to the right
+rule `key` 7 step to the left and 1 step down
+rule `is` 6 step to the left and 1 step down
+rule `you` 5 step to the left and 1 step down
+wall 2 step to the left and 1 step down
+rule `baba` 7 step to the left and 2 steps down
+wall 2 step to the left and 2 steps down",0,False
+29,up,,"Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 7 step to the left and 3 step up
+rule `is` 6 step to the left and 3 step up
+rule `stop` 5 step to the left and 3 step up
+wall 2 step to the left and 3 step up
+rule `is` 2 steps to the right and 3 step up
+rule `win` 3 steps to the right and 3 step up
+wall 2 step to the left and 2 step up
+wall 2 step to the left and 1 step up
+rule `ball` 1 step to the right and 1 step up
+wall 2 step to the left
+
+wall 2 step to the left and 1 step down
+ball 1 step to the right and 1 step down
+rule `key` 7 step to the left and 2 steps down
+rule `is` 6 step to the left and 2 steps down
+rule `you` 5 step to the left and 2 steps down
+wall 2 step to the left and 2 steps down
+rule `baba` 7 step to the left and 3 steps down
+wall 2 step to the left and 3 steps down",0,False
+30,right,,"Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 3 step up
+rule `is` 7 step to the left and 3 step up
+rule `stop` 6 step to the left and 3 step up
+wall 3 step to the left and 3 step up
+rule `is` 1 step to the right and 3 step up
+rule `win` 2 steps to the right and 3 step up
+wall 3 step to the left and 2 step up
+wall 3 step to the left and 1 step up
+rule `ball` 1 step up
+wall 3 step to the left
+
+wall 3 step to the left and 1 step down
+ball 1 step down
+rule `key` 8 step to the left and 2 steps down
+rule `is` 7 step to the left and 2 steps down
+rule `you` 6 step to the left and 2 steps down
+wall 3 step to the left and 2 steps down
+rule `baba` 8 step to the left and 3 steps down
+wall 3 step to the left and 3 steps down",0,False
+31,up,,"Active rules:
+wall is stop
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 2 step up
+rule `is` 7 step to the left and 2 step up
+rule `stop` 6 step to the left and 2 step up
+wall 3 step to the left and 2 step up
+rule `is` 1 step to the right and 2 step up
+rule `win` 2 steps to the right and 2 step up
+wall 3 step to the left and 1 step up
+rule `ball` 1 step up
+wall 3 step to the left
+
+wall 3 step to the left and 1 step down
+wall 3 step to the left and 2 steps down
+ball 2 steps down
+rule `key` 8 step to the left and 3 steps down
+rule `is` 7 step to the left and 3 steps down
+rule `you` 6 step to the left and 3 steps down
+wall 3 step to the left and 3 steps down
+rule `baba` 8 step to the left and 4 steps down
+wall 3 step to the left and 4 steps down",0,False
+32,up,,"Active rules:
+wall is stop
+ball is win
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 1 step up
+rule `is` 7 step to the left and 1 step up
+rule `stop` 6 step to the left and 1 step up
+wall 3 step to the left and 1 step up
+rule `ball` 1 step up
+rule `is` 1 step to the right and 1 step up
+rule `win` 2 steps to the right and 1 step up
+wall 3 step to the left
+
+wall 3 step to the left and 1 step down
+wall 3 step to the left and 2 steps down
+wall 3 step to the left and 3 steps down
+ball 3 steps down
+rule `key` 8 step to the left and 4 steps down
+rule `is` 7 step to the left and 4 steps down
+rule `you` 6 step to the left and 4 steps down
+wall 3 step to the left and 4 steps down
+rule `baba` 8 step to the left and 5 steps down
+wall 3 step to the left and 5 steps down",0,False
+33,down,,"Active rules:
+wall is stop
+ball is win
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 2 step up
+rule `is` 7 step to the left and 2 step up
+rule `stop` 6 step to the left and 2 step up
+wall 3 step to the left and 2 step up
+rule `ball` 2 step up
+rule `is` 1 step to the right and 2 step up
+rule `win` 2 steps to the right and 2 step up
+wall 3 step to the left and 1 step up
+wall 3 step to the left
+
+wall 3 step to the left and 1 step down
+wall 3 step to the left and 2 steps down
+ball 2 steps down
+rule `key` 8 step to the left and 3 steps down
+rule `is` 7 step to the left and 3 steps down
+rule `you` 6 step to the left and 3 steps down
+wall 3 step to the left and 3 steps down
+rule `baba` 8 step to the left and 4 steps down
+wall 3 step to the left and 4 steps down",0,False
+34,down,,"Active rules:
+wall is stop
+ball is win
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 3 step up
+rule `is` 7 step to the left and 3 step up
+rule `stop` 6 step to the left and 3 step up
+wall 3 step to the left and 3 step up
+rule `ball` 3 step up
+rule `is` 1 step to the right and 3 step up
+rule `win` 2 steps to the right and 3 step up
+wall 3 step to the left and 2 step up
+wall 3 step to the left and 1 step up
+wall 3 step to the left
+
+wall 3 step to the left and 1 step down
+ball 1 step down
+rule `key` 8 step to the left and 2 steps down
+rule `is` 7 step to the left and 2 steps down
+rule `you` 6 step to the left and 2 steps down
+wall 3 step to the left and 2 steps down
+rule `baba` 8 step to the left and 3 steps down
+wall 3 step to the left and 3 steps down",0,False
+35,down,,"Active rules:
+wall is stop
+ball is win
+key is you
+
+Objects on the map:
+rule `wall` 8 step to the left and 4 step up
+rule `is` 7 step to the left and 4 step up
+rule `stop` 6 step to the left and 4 step up
+wall 3 step to the left and 4 step up
+rule `ball` 4 step up
+rule `is` 1 step to the right and 4 step up
+rule `win` 2 steps to the right and 4 step up
+wall 3 step to the left and 3 step up
+wall 3 step to the left and 2 step up
+wall 3 step to the left and 1 step up
+wall 3 step to the left
+
+rule `key` 8 step to the left and 1 step down
+rule `is` 7 step to the left and 1 step down
+rule `you` 6 step to the left and 1 step down
+wall 3 step to the left and 1 step down
+rule `baba` 8 step to the left and 2 steps down
+wall 3 step to the left and 2 steps down",0.6759999999999999,True
